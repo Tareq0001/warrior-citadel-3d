@@ -1,0 +1,144 @@
+/* Luxury Dark Obsidian & Antique Gold Design System */
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gold-primary: #f59e0b;
+    --gold-glow: rgba(245, 158, 11, 0.25);
+    --gold-gradient: linear-gradient(135deg, #d97706 0%, #fbbf24 50%, #f59e0b 100%);
+    --dark-bg: #07080a;
+    --dark-surface: #0e1117;
+    --dark-card: #131722;
+    --dark-border: rgba(255, 255, 255, 0.08);
+    --dark-border-glow: rgba(245, 158, 11, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
+    background-color: var(--dark-bg);
+    color: #e2e8f0;
+    overflow: hidden;
+}
+
+.font-serif-quote {
+    font-family: 'Amiri', serif;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #090a0f;
+}
+::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-primary);
+}
+
+/* Glassmorphism & Cards */
+.glass-card {
+    background: rgba(19, 23, 34, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--dark-border);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+    border-color: rgba(245, 158, 11, 0.35);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px -5px var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+.gold-border-glow {
+    position: relative;
+}
+.gold-border-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gold-gradient);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+/* Hero & Lighting */
+.hero-gradient {
+    background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.08) 0%, rgba(7, 8, 10, 0.95) 70%, #07080a 100%);
+}
+
+.ambient-light {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.15;
+}
+
+/* Navigation & Sections */
+.section-view {
+    display: none;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.section-view.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Nav Item Active State */
+.nav-item.active {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.4);
+    color: #ffffff;
+    box-shadow: inset 3px 0 0 0 var(--gold-primary);
+}
+
+/* Breathing Visualizer */
+@keyframes breathPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(245, 158, 11, 0.1); }
+    50% { transform: scale(1.45); box-shadow: 0 0 60px rgba(245, 158, 11, 0.35); }
+}
+
+.breathing-active {
+    animation: breathPulse 8s infinite ease-in-out;
+}
+
+/* Audio Visualizer Waves */
+.sound-wave-bar {
+    width: 3px;
+    background: var(--gold-primary);
+    border-radius: 3px;
+    animation: soundBounce 1.2s infinite ease-in-out;
+}
+@keyframes soundBounce {
+    0%, 100% { height: 4px; }
+    50% { height: 18px; }
+}
+
+/* XP Progress Bar */
+.xp-bar-fill {
+    background: var(--gold-gradient);
+    box-shadow: 0 0 10px var(--gold-glow);
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
